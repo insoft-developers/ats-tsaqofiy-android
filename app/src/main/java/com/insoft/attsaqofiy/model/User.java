@@ -5,6 +5,7 @@ public class User {
     private String kode;
     private String guru;
     private String username;
+    private String monitoring;
 
     public int getId() {
         return id;
@@ -36,5 +37,13 @@ public class User {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public String getMonitoring() {
+        return monitoring;
+    }
+
+    public void setMonitoring(String monitoring) {
+        this.monitoring = monitoring;
     }
 }

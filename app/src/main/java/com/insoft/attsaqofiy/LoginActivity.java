@@ -77,7 +77,8 @@ public class LoginActivity extends AppCompatActivity {
                         String kode = user.get(0).getKode();
                         String guru = user.get(0).getGuru();
                         String usrname = user.get(0).getUsername();
-                        sessionManager.createSession(id, kode, guru, usrname);
+                        String monitor = user.get(0).getMonitoring();
+                        sessionManager.createSession(id, kode, guru, usrname, monitor);
 
                         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);

@@ -54,6 +54,11 @@
             android:layout_height="match_parent"/>
 
     </LinearLayout>
-
+    <ProgressBar
+        android:visibility="gone"
+        android:id="@+id/loading"
+        android:layout_centerInParent="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
 </RelativeLayout>

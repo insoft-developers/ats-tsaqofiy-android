@@ -6,6 +6,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.insoft.attsaqofiy.adapter.JadwalAdapter;
@@ -22,6 +24,7 @@ public class MasukActivity extends AppCompatActivity {
     private RegisterAPI registerAPI;
     SessionManager sessionManager;
     String idsession, kodesession, gurusession, usrsession;
+    private ProgressBar loading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +33,7 @@ public class MasukActivity extends AppCompatActivity {
         rv_masuk = findViewById(R.id.rv_masuk);
         registerAPI = UtilsAPI.getApiService();
         sessionManager = new SessionManager(this);
+        loading = findViewById(R.id.loading);
 
         HashMap<String, String> user = sessionManager.getSessionData();
         idsession = user.get(sessionManager.ID);
@@ -43,12 +47,14 @@ public class MasukActivity extends AppCompatActivity {
     }
 
     private void fetch_data() {
+        loading.setVisibility(View.VISIBLE);
         JadwalRequestJson param = new JadwalRequestJson();
         param.setIdguru(Integer.parseInt(idsession));
         registerAPI = UtilsAPI.getApiService();
         registerAPI.liststudi(param).enqueue(new Callback<JadwalResponseJson>() {
             @Override
             public void onResponse(Call<JadwalResponseJson> call, retrofit2.Response<JadwalResponseJson> response) {
+                loading.setVisibility(View.GONE);
                 if (response.isSuccessful()) {
                     JadwalAdapter adapter = new JadwalAdapter(MasukActivity.this, response.body().getData());
                     adapter.notifyDataSetChanged();
@@ -60,6 +66,7 @@ public class MasukActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(Call<JadwalResponseJson> call, Throwable t) {
+                loading.setVisibility(View.GONE);
                 Toast.makeText(MasukActivity.this, "System error: " + t.getLocalizedMessage(), Toast.LENGTH_LONG).show();
             }
         });

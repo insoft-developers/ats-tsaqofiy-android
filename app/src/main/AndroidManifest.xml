@@ -25,7 +25,15 @@
         android:theme="@style/AppThemeLogin"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".SuksesOutActivity"></activity>
+        <activity android:name=".IzinEditActivity"></activity>
+        <activity android:name=".IzinDetailActivity" />
+        <activity android:name=".IzinActivityTambah" />
+        <activity android:name=".IzinActivity" />
+        <activity android:name=".NoteacherActivity" />
+        <activity android:name=".ImpalActivity" />
+        <activity android:name=".ListActivity" />
+        <activity android:name=".MonitorActivity" />
+        <activity android:name=".SuksesOutActivity" />
         <activity android:name=".CekoutActivity" />
         <activity android:name=".SuksesActivity" />
         <activity android:name=".KeluarActivity" />
@@ -38,7 +46,9 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-        <activity android:name=".SplashActivity">
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

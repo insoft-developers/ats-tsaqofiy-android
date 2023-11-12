@@ -7,23 +7,25 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:scrollbars="vertical"
-    android:layout_margin="10dp"
+
     android:background="@drawable/bg_main"
     tools:context=".MainActivity">
 
 
     <TextView
+
         android:textStyle="bold"
         android:layout_marginTop="10dp"
         android:id="@+id/title"
         android:gravity="center"
         android:textSize="20sp"
         android:textColor="#fff"
-        android:text="SELAMAT DATANG"
+        android:text="ASSALAMUALAIKUM"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
     <TextView
+
         android:layout_below="@+id/title"
         android:layout_marginTop="2dp"
         android:id="@+id/txt_nama_guru"
@@ -35,15 +37,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <com.mikhaellopez.circularimageview.CircularImageView
+    <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/foto"
-        android:scaleType="centerInside"
+        android:scaleType="centerCrop"
         android:layout_marginTop="10dp"
         android:layout_centerHorizontal="true"
         android:layout_below="@id/txt_nama_guru"
         android:src="@drawable/logo"
-        android:layout_width="80dp"
-        android:layout_height="80dp" />
+        app:riv_corner_radius="35dp"
+        android:padding="5dp"
+        android:layout_width="70dp"
+        android:layout_height="70dp" />
 
     <LinearLayout
         android:layout_centerInParent="true"
@@ -55,7 +59,9 @@
         android:layout_height="wrap_content">
 
         <Button
-            android:paddingVertical="30dp"
+
+            android:drawableTop="@drawable/ic_finger"
+            android:paddingVertical="15dp"
             android:background="@drawable/bg_masuk"
             android:id="@+id/btnmasuk"
             android:text="MASUK"
@@ -63,8 +69,28 @@
             android:layout_height="wrap_content"/>
 
         <Button
+
+            android:background="@drawable/bg_impal"
+            android:paddingVertical="10dp"
+            android:id="@+id/btnimpal"
+            android:text="IMPAL (REPLACE SCHEDULE)"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
             android:layout_marginTop="10dp"
-            android:paddingVertical="30dp"
+
+            android:background="@drawable/bg_izin"
+            android:paddingVertical="10dp"
+            android:id="@+id/btnizin"
+            android:text="IZIN TIDAK MASUK"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+
+            android:drawableTop="@drawable/ic_finger"
+            android:paddingVertical="15dp"
             android:background="@drawable/bg_keluar"
             android:id="@+id/btnkeluar"
             android:text="KELUAR"
@@ -74,22 +100,75 @@
 
     </LinearLayout>
 
-
-
-    <TextView
-        android:paddingVertical="4dp"
-        android:paddingHorizontal="10dp"
-        android:background="@drawable/circle_bg"
-        android:id="@+id/txtLogout"
-        android:textColor="@android:color/holo_red_dark"
+    <LinearLayout
+        android:weightSum="3"
         android:layout_marginBottom="10dp"
-        android:clickable="true"
-        android:textStyle="bold"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
         android:layout_alignParentBottom="true"
-        android:layout_marginLeft="20dp"
-        android:text="LOG OUT"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:textSize="10sp"
+
+            android:id="@+id/txtLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_logout"
+            android:clickable="true"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="LOG OUT"
+            android:textAlignment="center"
+            android:textColor="@color/white"
+            android:textStyle="bold" />
+
+        <TextView
+
+            android:textAlignment="center"
+            android:textSize="10sp"
+            android:layout_weight="1"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="10dp"
+            android:background="@drawable/circle_bg"
+            android:id="@+id/txtmonitor"
+            android:textColor="@android:color/holo_red_dark"
+
+            android:clickable="true"
+            android:textStyle="bold"
+
+            android:layout_marginLeft="20dp"
+            android:text="MONITORING"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:textSize="10sp"
+
+            android:textAlignment="center"
+            android:layout_marginRight="20dp"
+            android:layout_weight="1"
+            android:paddingVertical="4dp"
+            android:paddingHorizontal="10dp"
+            android:background="@drawable/circle_bg"
+            android:id="@+id/txtkelas"
+            android:textColor="@android:color/holo_red_dark"
+
+            android:clickable="true"
+            android:textStyle="bold"
+
+            android:layout_marginLeft="20dp"
+            android:text="SETTING KELAS "
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+
+
+
 
 
 </RelativeLayout>

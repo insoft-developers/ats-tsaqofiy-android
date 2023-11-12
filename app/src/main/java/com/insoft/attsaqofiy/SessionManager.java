@@ -18,6 +18,7 @@ public class SessionManager {
     public static final String KODE = "KODE";
     public static final String GURU = "GURU";
     public static final String USERNAME = "USERNAME";
+    public static final String MONITOR = "MONITOR";
 
 
     public SessionManager(Context context) {
@@ -26,12 +27,13 @@ public class SessionManager {
         editor = sharedPreferences.edit();
     }
 
-    public void createSession(String id, String kode, String guru, String username) {
+    public void createSession(String id, String kode, String guru, String username, String monitor) {
         editor.putBoolean(LOGIN, true);
         editor.putString(ID, id);
         editor.putString(KODE, kode);
         editor.putString(GURU, guru);
         editor.putString(USERNAME, username);
+        editor.putString(MONITOR, monitor);
         editor.apply();
     }
 
@@ -56,6 +58,7 @@ public class SessionManager {
         user.put(KODE, sharedPreferences.getString(KODE, null));
         user.put(GURU, sharedPreferences.getString(GURU, null));
         user.put(USERNAME, sharedPreferences.getString(USERNAME, null));
+        user.put(MONITOR, sharedPreferences.getString(MONITOR, null));
         return user;
     }
 

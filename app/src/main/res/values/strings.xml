@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">attsaqofiy</string>
+    <string-array name="jenistype">
+        <item> - Pilih Sebab Izin - </item>
+        <item>Izin</item>
+        <item>Sakit</item>
+        <item>Dinas Luar</item>
+    </string-array>
 </resources>

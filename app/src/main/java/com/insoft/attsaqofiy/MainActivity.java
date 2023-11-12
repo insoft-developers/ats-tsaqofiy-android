@@ -13,6 +13,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
+import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -21,6 +22,7 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,10 +37,12 @@ import retrofit2.Callback;
 
 public class MainActivity extends AppCompatActivity {
     SessionManager sessionManager;
-    private TextView txtnamaguru, txtlogout;
-    String idsession, kodesession, gurusession, usrsession;
+    private TextView txtnamaguru, txtlogout, txtmonitor;
+    String idsession, kodesession, gurusession, usrsession, monitorsession;
     private RegisterAPI registerAPI;
-    private Button btnmasuk, btnkeluar;
+    private Button btnmasuk, btnkeluar, btnimpal, btnizin;
+    private ImageView foto;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +61,19 @@ public class MainActivity extends AppCompatActivity {
         txtlogout = findViewById(R.id.txtLogout);
         btnmasuk = findViewById(R.id.btnmasuk);
         btnkeluar = findViewById(R.id.btnkeluar);
+        txtmonitor = findViewById(R.id.txtmonitor);
+        btnimpal = findViewById(R.id.btnimpal);
+        btnizin = findViewById(R.id.btnizin);
+        foto = findViewById(R.id.foto);
+
+        MediaPlayer mp = MediaPlayer.create(this, R.raw.alarmd);
+
+        foto.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+//                mp.start();
+            }
+        });
 
 
         HashMap<String, String> user = sessionManager.getSessionData();
@@ -64,6 +81,7 @@ public class MainActivity extends AppCompatActivity {
         kodesession = user.get(sessionManager.KODE);
         gurusession = user.get(sessionManager.GURU);
         usrsession = user.get(sessionManager.USERNAME);
+        monitorsession = user.get(sessionManager.MONITOR);
 
         txtnamaguru.setText(gurusession);
 
@@ -90,6 +108,37 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        btnimpal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(MainActivity.this, NoteacherActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btnizin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, IzinActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        if(monitorsession.equalsIgnoreCase("1")) {
+            txtmonitor.setVisibility(View.VISIBLE);
+            txtmonitor.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent intent = new Intent(MainActivity.this, MonitorActivity.class);
+                    startActivity(intent);
+                }
+            });
+        }
+        else {
+            txtmonitor.setVisibility(View.GONE);
+        }
+
     }
 
 
