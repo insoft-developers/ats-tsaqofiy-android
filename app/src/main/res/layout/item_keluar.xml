@@ -1,109 +1,253 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rootlayout"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_marginBottom="8dp"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:orientation="vertical"
+    android:background="@drawable/bg_item_pelajaran"
+    android:elevation="2dp">
 
     <LinearLayout
-        android:background="@drawable/bg_item"
-        android:paddingVertical="10dp"
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="14dp">
 
+        <!-- LOGO -->
         <com.mikhaellopez.circularimageview.CircularImageView
-            android:scaleType="centerCrop"
             android:id="@+id/image_menu"
-            android:layout_marginLeft="5dp"
-            android:layout_gravity="center"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
             android:src="@drawable/logo"
-            android:layout_width="50dp"
-            android:layout_height="50dp"/>
+            android:scaleType="centerCrop"
+            android:layout_marginEnd="14dp"
+            app:civ_border="true"
+            app:civ_border_color="#DDEFE5"
+            android:visibility="gone"
+            app:civ_border_width="2dp"/>
 
+        <!-- INFORMASI JADWAL -->
         <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
+            <!-- JUDUL -->
             <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
-                android:id="@+id/txt_kelas"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
-                android:text="Kelas I Tsanawiyah"
+                android:id="@+id/txt_shift_name"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="Jadwal Absensi"
+                android:textColor="#174D35"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
 
+            <!-- SUBTITLE -->
             <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
-                android:id="@+id/txt_pelajaran"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
-                android:text="Bahasa Arab"
+                android:id="@+id/txt_subtitle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="Informasi waktu dan kehadiran Anda"
+                android:textColor="#829188"
+                android:textSize="12sp"
+                android:paddingTop="3dp"
+                android:paddingBottom="12dp"/>
 
-            <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
-                android:id="@+id/txt_jam"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
-                android:text="10:00 WIB - 12:00 WIB"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="1dp"
+                android:background="#E5EEE8"
+                android:layout_marginBottom="12dp"/>
 
+            <!-- WAKTU ABSENSI -->
             <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
-                android:id="@+id/txt_jam_guru"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
-                android:text="10:00 WIB - 12:00 WIB"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="WAKTU ABSENSI"
+                android:textColor="#789087"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:paddingBottom="7dp"/>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#F0F6F1"
+                android:padding="10dp">
+
+                <!-- ABSENSI MASUK -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MASUK"
+                        android:textColor="#789087"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txt_jam_masuk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="07:00 WIB"
+                        android:textColor="#174D35"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="#D8E5DB"
+                    android:layout_marginHorizontal="10dp"/>
+
+                <!-- ABSENSI KELUAR -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PULANG"
+                        android:textColor="#789087"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txt_jam_keluar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="15:00 WIB"
+                        android:textColor="#174D35"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- WAKTU GURU -->
             <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="WAKTU GURU"
+                android:textColor="#789087"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:paddingTop="13dp"
+                android:paddingBottom="7dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="#FFF8E8"
+                android:padding="10dp">
+
+                <!-- GURU MASUK -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MASUK"
+                        android:textColor="#98701A"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txt_guru_masuk"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="07:15 WIB"
+                        android:textColor="#98701A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="#E9DDBD"
+                    android:layout_marginHorizontal="10dp"/>
+
+                <!-- GURU KELUAR -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PULANG"
+                        android:textColor="#98701A"
+                        android:textSize="10sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/txt_guru_keluar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="15:10 WIB"
+                        android:textColor="#98701A"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- NAMA GURU -->
+            <TextView
                 android:id="@+id/txt_guru"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:text="Ust Fatih"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <TextView
-                android:layout_marginHorizontal="10dp"
-                android:layout_gravity="center_vertical"
-                android:id="@+id/txt_keterangan"
+                android:textColor="#174D35"
+                android:textSize="13sp"
                 android:textStyle="bold"
-                android:textSize="15sp"
-                android:textColor="@color/white"
-                android:padding="2dp"
-                android:text="-"
+                android:paddingTop="12dp"/>
+
+            <!-- KETERANGAN -->
+            <TextView
+                android:id="@+id/txt_keterangan"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="-"
+                android:textColor="#98701A"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:paddingTop="6dp"/>
 
         </LinearLayout>
-
-
-
 
     </LinearLayout>
 

@@ -1,64 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    tools:context=".MasukActivity"
     android:layout_height="match_parent"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="#F2F7F3"
+    tools:context="com.insoft.sarah.MasukActivity">
 
+    <!-- HEADER -->
     <LinearLayout
         android:id="@+id/layout_atas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:background="#174D35"
+        android:elevation="3dp">
 
-        <com.google.android.material.appbar.AppBarLayout
+        <!-- LOGO DAN IDENTITAS -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:gravity="center"
-            android:elevation="0dp"
-            android:id="@+id/appbar_id">
+            android:layout_height="76dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
 
             <com.mikhaellopez.circularimageview.CircularImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:padding="10dp"
-                android:src="@drawable/logo"/>
-        </com.google.android.material.appbar.AppBarLayout>
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:src="@drawable/logo"
+                android:padding="3dp"
+                app:civ_border="true"
+                app:civ_border_color="#DDEFE5"
+                app:civ_border_width="2dp"/>
 
-        <TextView
-            android:padding="4dp"
-            android:textColor="#fff"
-            android:background="@color/islam"
-            android:textAlignment="center"
-            android:text="PELAJARAN ON PROGRESS HARI INI"
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="TEACHER ATTENDING SYSTEM"
+                    android:textColor="#DDEFE5"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Aktivitas Mengajar"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="3dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- JUDUL HALAMAN -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PELAJARAN ON PROGRESS HARI INI"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Daftar pelajaran yang sedang berlangsung"
+                android:textColor="#DDEFE5"
+                android:textSize="12sp"
+                android:layout_marginTop="5dp"/>
+
+            <View
+                android:layout_width="45dp"
+                android:layout_height="3dp"
+                android:background="#D9B84A"
+                android:layout_marginTop="15dp"/>
+
+        </LinearLayout>
 
     </LinearLayout>
-    <LinearLayout
-        android:paddingVertical="2dp"
-        android:paddingHorizontal="2dp"
-        android:orientation="vertical"
-        android:layout_below="@id/layout_atas"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
+    <!-- CONTENT -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layout_atas"
+        android:orientation="vertical"
+        android:paddingTop="14dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <!-- DAFTAR PELAJARAN -->
         <androidx.recyclerview.widget.RecyclerView
-            android:background="@color/white"
-            android:paddingVertical="10dp"
-            android:paddingHorizontal="2dp"
             android:id="@+id/rv_keluar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:paddingTop="5dp"
+            android:paddingBottom="15dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"/>
 
     </LinearLayout>
+
+    <!-- LOADING -->
     <ProgressBar
-        android:visibility="gone"
         android:id="@+id/loading"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
         android:layout_centerInParent="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:indeterminate="true"
+        android:indeterminateTint="#174D35"
+        android:visibility="gone"/>
 
 </RelativeLayout>

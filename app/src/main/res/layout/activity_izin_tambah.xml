@@ -1,306 +1,402 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    tools:context=".IzinActivityTambah"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="#F3F7F4"
+    tools:context="com.insoft.sarah.IzinActivityTambah">
 
+    <!-- HEADER -->
     <LinearLayout
         android:id="@+id/layout_atas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:elevation="3dp">
 
         <com.google.android.material.appbar.AppBarLayout
-            android:background="@drawable/bg_main"
+            android:id="@+id/appbar_id"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_main"
             android:gravity="center"
-            android:elevation="0dp"
-            android:id="@+id/appbar_id">
+            android:elevation="0dp">
 
             <com.mikhaellopez.circularimageview.CircularImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:padding="10dp"
-                android:src="@drawable/logo"/>
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/logo"
+                android:scaleType="centerInside" />
+
         </com.google.android.material.appbar.AppBarLayout>
 
         <TextView
-
             android:id="@+id/txtjudul"
-            android:padding="4dp"
-            android:textColor="#fff"
-            android:background="@drawable/bg_main"
-            android:textAlignment="center"
-            android:text="TAMBAH DATA IZIN TIDAK MASUK"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="48dp"
+            android:background="@drawable/bg_main"
+            android:gravity="center"
+            android:text="TAMBAH DATA IZIN"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06" />
 
     </LinearLayout>
 
+    <!-- FORM -->
     <ScrollView
-        android:layout_below="@id/layout_atas"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:layout_below="@id/layout_atas"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:padding="16dp">
+
         <LinearLayout
-            android:layout_marginTop="30dp"
-            android:layout_marginHorizontal="15dp"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="30dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/button_round_4">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Form Pengajuan Izin"
+                android:textColor="#174D35"
+                android:textSize="19sp"
+                android:textStyle="bold" />
 
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="20dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="10dp"
-                    android:src="@drawable/ic_info"
-                    android:textAlignment="center"
-                    app:tint="@color/black" />
-
-                <View
-                    android:layout_width="0.1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:background="@color/black" />
-
-                <EditText
-                    android:clickable="false"
-                    android:cursorVisible="false"
-                    android:focusable="false"
-                    android:focusableInTouchMode="false"
-
-                    android:id="@+id/tglizinawal"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_toRightOf="@+id/countrycode"
-                    android:background="@color/transparent"
-                    android:hint="Tanggal Izin Awal"
-                    android:inputType="text"
-                    android:maxLines="1"
-                    android:paddingHorizontal="10dp"
-                    android:textColor="@color/black"
-
-                    android:textSize="15dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/button_round_4">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="20dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="10dp"
-                    android:src="@drawable/ic_info"
-                    android:textAlignment="center"
-                    app:tint="@color/black" />
-
-                <View
-                    android:layout_width="0.1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:background="@color/black" />
-
-                <EditText
-                    android:clickable="false"
-                    android:cursorVisible="false"
-                    android:focusable="false"
-                    android:focusableInTouchMode="false"
-                    android:paddingHorizontal="10dp"
-
-                    android:id="@+id/tglizinakhir"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_toRightOf="@+id/countrycode"
-                    android:background="@color/transparent"
-                    android:hint="Tanggal Izin Ahir"
-                    android:inputType="text"
-                    android:textColor="@color/black"
-                    android:textSize="15dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/button_round_4">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="20dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="10dp"
-                    android:src="@drawable/ic_info"
-                    android:textAlignment="center"
-                    app:tint="@color/black" />
-
-                <View
-                    android:layout_width="0.1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:background="@color/black" />
-
-                <Spinner
-                    android:gravity="center_vertical"
-
-                    android:id="@+id/jenisizin"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_toRightOf="@+id/countrycode"
-                    android:hint="Jenis Izin"
-                    android:background="@color/transparent"
-                    android:textColor="@color/black"
-                    android:textSize="15dp" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/button_round_4">
-
-                <ImageView
-                    android:layout_width="80dp"
-                    android:layout_height="20dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="10dp"
-                    android:src="@drawable/ic_info"
-                    android:textAlignment="center"
-                    app:tint="@color/black" />
-
-                <View
-                    android:layout_width="0.1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:background="@color/black" />
-
-                <EditText
-                    android:paddingHorizontal="10dp"
-
-                    android:id="@+id/keterangan"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginRight="10dp"
-                    android:layout_toRightOf="@+id/countrycode"
-                    android:background="@color/transparent"
-                    android:hint="Keterangan"
-                    android:inputType="textEmailAddress"
-                    android:maxLines="3"
-                    android:textColor="@color/black"
-                    android:textSize="15dp" />
-
-            </LinearLayout>
-
-
-
-            <LinearLayout
-                android:gravity="center"
-                android:layout_marginTop="15dp"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:orientation="vertical">
+                android:text="Silakan lengkapi informasi izin tidak masuk di bawah ini."
+                android:textColor="#829087"
+                android:textSize="13sp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp" />
 
-                <TextView
-                    android:textStyle="bold"
-                    android:textAlignment="center"
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:cardUseCompatPadding="true"
+                app:cardBackgroundColor="#FFFFFF">
 
-                    android:textColor="@color/brown"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="UPLOAD BUKTI"
-                    android:textSize="16sp" />
+                    android:orientation="vertical"
+                    android:padding="18dp">
 
-                <ImageView
-                    android:id="@+id/fotobukti"
-                    android:layout_width="150dp"
-                    android:layout_height="170dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="10dp"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/image_placeholder" />
+                    <!-- TANGGAL AWAL -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tanggal Izin Awal"
+                        android:textColor="#34483B"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="7dp" />
 
-                <TextView
-                    android:visibility="gone"
-                    android:id="@+id/camera"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:background="@drawable/button_round_4"
+                        android:paddingHorizontal="12dp">
 
-                    android:layout_marginTop="15dp"
-                    android:textAlignment="center"
-                    android:textColor="@color/brown"
-                    android:textStyle="bold"
-                    android:text="CAMERA"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-            <Button
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_info"
+                            app:tint="#174D35"
+                            android:contentDescription="Tanggal awal" />
 
-                android:textColor="@color/white"
-                android:id="@+id/btnsimpan"
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="#DCE5DE" />
+
+                        <EditText
+                            android:id="@+id/tglizinawal"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:hint="Pilih tanggal awal"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingHorizontal="4dp"
+                            android:textColor="#26352C"
+                            android:textColorHint="#9AA79D"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- TANGGAL AKHIR -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Tanggal Izin Akhir"
+                        android:textColor="#34483B"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="7dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:background="@drawable/button_round_4"
+                        android:paddingHorizontal="12dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_info"
+                            app:tint="#174D35"
+                            android:contentDescription="Tanggal akhir" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="#DCE5DE" />
+
+                        <EditText
+                            android:id="@+id/tglizinakhir"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:focusableInTouchMode="false"
+                            android:hint="Pilih tanggal akhir"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingHorizontal="4dp"
+                            android:textColor="#26352C"
+                            android:textColorHint="#9AA79D"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <!-- JENIS IZIN -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Jenis Izin"
+                        android:textColor="#34483B"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="7dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:background="@drawable/button_round_4"
+                        android:paddingHorizontal="12dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_info"
+                            app:tint="#174D35"
+                            android:contentDescription="Jenis izin" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="28dp"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="#DCE5DE" />
+
+                        <Spinner
+                            android:id="@+id/jenisizin"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="4dp" />
+
+                    </LinearLayout>
+
+                    <!-- KETERANGAN -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Keterangan"
+                        android:textColor="#34483B"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="7dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="110dp"
+                        android:gravity="top"
+                        android:orientation="horizontal"
+                        android:background="@drawable/button_round_4"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginTop="5dp"
+                            android:src="@drawable/ic_info"
+                            app:tint="#174D35"
+                            android:contentDescription="Keterangan izin" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="12dp"
+                            android:background="#DCE5DE" />
+
+                        <EditText
+                            android:id="@+id/keterangan"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@android:color/transparent"
+                            android:gravity="top"
+                            android:hint="Tuliskan keterangan izin..."
+                            android:inputType="textCapSentences|textMultiLine"
+                            android:minLines="3"
+                            android:maxLines="5"
+                            android:padding="4dp"
+                            android:textColor="#26352C"
+                            android:textColorHint="#9AA79D"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- UPLOAD BUKTI -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bukti Izin"
+                android:textColor="#174D35"
+                android:textSize="17sp"
+                android:textStyle="bold"
                 android:layout_marginTop="20dp"
-                android:layout_marginBottom="50dp"
-                android:background="@drawable/bg_main2"
-                android:text="SIMPAN"
+                android:layout_marginBottom="5dp" />
+
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="Lampirkan foto atau dokumen sebagai bukti izin."
+                android:textColor="#829087"
+                android:textSize="13sp"
+                android:layout_marginBottom="10dp" />
 
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:cardUseCompatPadding="true"
+                app:cardBackgroundColor="#FFFFFF">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/fotobukti"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/image_placeholder"
+                        android:contentDescription="Foto bukti izin" />
+
+                    <TextView
+                        android:id="@+id/camera"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:gravity="center"
+                        android:text="CAMERA"
+                        android:textColor="#174D35"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- SIMPAN -->
+            <Button
+                android:id="@+id/btnsimpan"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/bg_main2"
+                android:text="SIMPAN PENGAJUAN"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
+
     </ScrollView>
 
+    <!-- NOTIFIKASI -->
     <RelativeLayout
         android:id="@+id/rlnotif"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/layout_atas"
-        android:background="@android:color/holo_red_dark"
+        android:layout_below="@id/layout_atas"
+        android:background="#B3261E"
+        android:padding="8dp"
         android:visibility="gone">
 
         <TextView
-
-
             android:id="@+id/textnotif"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:layout_margin="10dp"
-            android:textColor="@color/white" />
+            android:layout_margin="5dp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="13sp" />
 
     </RelativeLayout>
+
+    <!-- LOADING -->
     <ProgressBar
-        android:visibility="gone"
-        android:layout_centerInParent="true"
         android:id="@+id/loading"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_centerInParent="true"
+        android:indeterminateTint="#174D35"
+        android:visibility="gone" />
 
 </RelativeLayout>

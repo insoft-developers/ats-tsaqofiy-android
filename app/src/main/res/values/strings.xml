@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">attsaqofiy</string>
+    <string name="app_name">Sarah School</string>
+    <string name="splash_text">Abisatya \nSarah School</string>
     <string-array name="jenistype">
         <item> - Pilih Sebab Izin - </item>
         <item>Izin</item>

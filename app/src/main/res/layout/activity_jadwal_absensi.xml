@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F2F7F3">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#174D35"
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PILIH JADWAL ABSENSI"
+            android:textColor="#FFFFFF"
+            android:textSize="19sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Silakan pilih jadwal kerja Anda untuk melanjutkan absensi masuk."
+            android:textColor="#DDEFE5"
+            android:textSize="12sp"
+            android:layout_marginTop="7dp"/>
+
+    </LinearLayout>
+
+    <!-- SUB HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Daftar Jadwal"
+            android:textColor="#174D35"
+            android:textStyle="bold"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/txtJumlahJadwal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 Jadwal"
+            android:textColor="#789087"
+            android:textSize="12sp"/>
+
+    </LinearLayout>
+
+    <!-- LOADING -->
+    <ProgressBar
+        android:id="@+id/progressJadwal"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_gravity="center"
+        android:indeterminateTint="#174D35"
+        android:visibility="gone"/>
+
+    <!-- EMPTY -->
+    <TextView
+        android:id="@+id/txtKosong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tidak ada jadwal absensi tersedia."
+        android:textColor="#789087"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:padding="30dp"
+        android:visibility="gone"/>
+
+    <!-- LIST -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerJadwal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="15dp"
+        android:clipToPadding="false"/>
+
+</LinearLayout>

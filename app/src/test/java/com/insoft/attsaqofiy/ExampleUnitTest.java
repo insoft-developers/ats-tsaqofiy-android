@@ -1,4 +1,4 @@
-package com.insoft.attsaqofiy;
+package com.insoft.sarah;
 
 import org.junit.Test;
 

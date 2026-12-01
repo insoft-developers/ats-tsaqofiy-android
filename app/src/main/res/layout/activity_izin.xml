@@ -1,79 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    tools:context=".IzinActivity"
     android:layout_height="match_parent"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    android:background="#F3F7F4"
+    tools:context="com.insoft.sarah.IzinActivity">
 
+    <!-- HEADER -->
     <LinearLayout
         android:id="@+id/layout_atas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:background="@drawable/bg_main"
+        android:elevation="4dp">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:background="@drawable/bg_main"
+        <!-- APP BAR -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:gravity="center"
-            android:elevation="0dp"
-            android:id="@+id/appbar_id">
+            android:layout_height="65dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp">
 
             <com.mikhaellopez.circularimageview.CircularImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:padding="10dp"
-                android:src="@drawable/logo"/>
-        </com.google.android.material.appbar.AppBarLayout>
+                android:layout_width="43dp"
+                android:layout_height="43dp"
+                android:src="@drawable/logo"
+                android:padding="2dp"/>
 
-        <TextView
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
 
-            android:id="@+id/txtjudul"
-            android:padding="4dp"
-            android:textColor="#fff"
-            android:background="@drawable/bg_main"
-            android:textAlignment="center"
-            android:text="IZIN TIDAK MASUK"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ABISATYA SARAH SCHOOL"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.04"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Teacher Attending System"
+                    android:textColor="#DDEFE5"
+                    android:textSize="11sp"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- PAGE TITLE -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="55dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp"
+            android:background="#174D35">
+
+            <View
+                android:layout_width="4dp"
+                android:layout_height="25dp"
+                android:background="#D5AC38"/>
+
+            <TextView
+                android:id="@+id/txtjudul"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="IZIN TIDAK MASUK"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"/>
+
+        </LinearLayout>
 
     </LinearLayout>
+
+    <!-- LIST CONTAINER -->
     <LinearLayout
-        android:paddingVertical="2dp"
-        android:paddingHorizontal="2dp"
-        android:orientation="vertical"
-        android:layout_below="@id/layout_atas"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_below="@id/layout_atas"
+        android:orientation="vertical"
+        android:paddingTop="8dp">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:background="@color/white"
-            android:paddingVertical="10dp"
-            android:paddingHorizontal="2dp"
             android:id="@+id/rv_list"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="match_parent"
+            android:background="#F3F7F4"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="100dp"
+            android:paddingHorizontal="4dp"
+            tools:listitem="@layout/item_izin"/>
 
     </LinearLayout>
 
+    <!-- LOADING -->
     <ProgressBar
-        android:visibility="gone"
         android:id="@+id/loading"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_centerInParent="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:visibility="gone"
+        android:indeterminateTint="#174D35"/>
 
-
+    <!-- ADD BUTTON -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabtambah"
-        android:layout_marginBottom="80dp"
-        android:layout_marginRight="20dp"
-        android:src="@drawable/ic_tambah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_alignParentRight="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="25dp"
+        android:src="@drawable/ic_tambah"
+        android:contentDescription="Tambah izin"
+        app:backgroundTint="#174D35"
+        app:tint="#FFFFFF"
+        app:elevation="8dp"
+        app:fabSize="normal"
+        app:borderWidth="0dp"
+        app:rippleColor="#D5AC38"/>
 
 </RelativeLayout>

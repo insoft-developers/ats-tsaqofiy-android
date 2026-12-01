@@ -1,174 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:scrollbars="vertical"
-
     android:background="@drawable/bg_main"
-    tools:context=".MainActivity">
+    tools:context="com.insoft.sarah.MainActivity">
 
-
-    <TextView
-
-        android:textStyle="bold"
-        android:layout_marginTop="10dp"
-        android:id="@+id/title"
-        android:gravity="center"
-        android:textSize="20sp"
-        android:textColor="#fff"
-        android:text="ASSALAMUALAIKUM"
+    <!-- CONTENT -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
-    <TextView
-
-        android:layout_below="@+id/title"
-        android:layout_marginTop="2dp"
-        android:id="@+id/txt_nama_guru"
-        android:gravity="center"
-        android:textSize="23sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/holo_red_dark"
-        android:text="TEACHER ATTENDING SYSTEM"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <com.makeramen.roundedimageview.RoundedImageView
-        android:id="@+id/foto"
-        android:scaleType="centerCrop"
-        android:layout_marginTop="10dp"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/txt_nama_guru"
-        android:src="@drawable/logo"
-        app:riv_corner_radius="35dp"
-        android:padding="5dp"
-        android:layout_width="70dp"
-        android:layout_height="70dp" />
-
-    <LinearLayout
-        android:layout_centerInParent="true"
-        android:id="@+id/list"
-        android:padding="20dp"
-        android:layout_marginBottom="10dp"
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <Button
-
-            android:drawableTop="@drawable/ic_finger"
-            android:paddingVertical="15dp"
-            android:background="@drawable/bg_masuk"
-            android:id="@+id/btnmasuk"
-            android:text="MASUK"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <Button
-
-            android:background="@drawable/bg_impal"
-            android:paddingVertical="10dp"
-            android:id="@+id/btnimpal"
-            android:text="IMPAL (REPLACE SCHEDULE)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <Button
-            android:layout_marginTop="10dp"
-
-            android:background="@drawable/bg_izin"
-            android:paddingVertical="10dp"
-            android:id="@+id/btnizin"
-            android:text="IZIN TIDAK MASUK"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <Button
-
-            android:drawableTop="@drawable/ic_finger"
-            android:paddingVertical="15dp"
-            android:background="@drawable/bg_keluar"
-            android:id="@+id/btnkeluar"
-            android:text="KELUAR"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:weightSum="3"
-        android:layout_marginBottom="10dp"
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_alignParentBottom="true"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:textSize="10sp"
-
-            android:id="@+id/txtLogout"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="20dp">
+
+            <!-- HEADER -->
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SELAMAT DATANG"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.15"
+                android:layout_marginTop="5dp"/>
+
+            <!-- LOGO -->
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/foto"
+                android:layout_width="105dp"
+                android:layout_height="105dp"
+                android:layout_marginTop="18dp"
+                android:src="@drawable/logo"
+                android:scaleType="centerCrop"
+                android:padding="3dp"
+                android:background="#FFFFFF"
+                android:visibility="gone"
+                app:riv_corner_radius="52dp"
+                app:riv_border_width="3dp"
+                app:riv_border_color="#D9B84A"/>
+
+            <!-- SCHOOL / TEACHER NAME -->
+            <TextView
+                android:id="@+id/txt_nama_guru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="TEACHER ATTENDING SYSTEM"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Sistem Kehadiran Guru"
+                android:gravity="center"
+                android:textColor="#DDEFE5"
+                android:textSize="13sp"/>
+
+            <!-- MENU CARD -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- MENU TITLE -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="MENU ABSENSI"
+                        android:textColor="#174D35"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginBottom="5dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Silakan pilih aktivitas Anda"
+                        android:textColor="#888888"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:layout_marginBottom="20dp"/>
+
+                    <!-- MASUK -->
+                    <Button
+                        android:id="@+id/btnmasuk"
+                        android:layout_width="match_parent"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_masuk"
+                        android:drawableTop="@drawable/ic_finger"
+                        android:drawablePadding="4dp"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="MASUK"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
+                        android:elevation="3dp"/>
+
+                    <!-- IMPAL -->
+                    <Button
+                        android:id="@+id/btnimpal"
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_impal"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="IMPAL (REPLACE SCHEDULE)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.02"
+                        android:elevation="2dp"/>
+
+                    <!-- IZIN -->
+                    <Button
+                        android:id="@+id/btnizin"
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_izin"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="IZIN TIDAK MASUK"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.02"
+                        android:elevation="2dp"/>
+
+                    <Button
+                        android:id="@+id/btnriwayat"
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_riwayat"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="RIWAYAT"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.02"
+                        android:elevation="2dp"/>
+
+                    <Button
+                        android:id="@+id/btnpengaturan"
+                        android:layout_width="match_parent"
+                        android:layout_height="55dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_pengaturan"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="PENGATURAN"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.02"
+                        android:elevation="2dp"/>
+
+                    <!-- KELUAR -->
+                    <Button
+                        android:id="@+id/btnkeluar"
+                        android:layout_width="match_parent"
+                        android:layout_height="76dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_keluar"
+                        android:drawableTop="@drawable/ic_finger"
+                        android:drawablePadding="4dp"
+                        android:gravity="center"
+                        android:padding="8dp"
+                        android:text="KELUAR"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
+                        android:elevation="3dp"/>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- BOTTOM NAVIGATION -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="8dp"
+        android:background="#FFFFFF"
+        android:elevation="10dp">
+
+        <!-- LOGOUT -->
+        <TextView
+            android:id="@+id/txtLogout"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
             android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
             android:background="@drawable/bg_logout"
+            android:gravity="center"
             android:clickable="true"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
+            android:focusable="true"
+            android:padding="5dp"
             android:text="LOG OUT"
             android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textStyle="bold" />
-
-        <TextView
-
-            android:textAlignment="center"
+            android:textColor="#FFFFFF"
             android:textSize="10sp"
-            android:layout_weight="1"
-            android:paddingVertical="4dp"
-            android:paddingHorizontal="10dp"
-            android:background="@drawable/circle_bg"
+            android:textStyle="bold"/>
+
+        <!-- MONITORING -->
+        <TextView
             android:id="@+id/txtmonitor"
-            android:textColor="@android:color/holo_red_dark"
-
-            android:clickable="true"
-            android:textStyle="bold"
-
-            android:layout_marginLeft="20dp"
-            android:text="MONITORING"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <TextView
-            android:textSize="10sp"
-
-            android:textAlignment="center"
-            android:layout_marginRight="20dp"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
             android:layout_weight="1"
-            android:paddingVertical="4dp"
-            android:paddingHorizontal="10dp"
+            android:layout_marginHorizontal="4dp"
             android:background="@drawable/circle_bg"
-            android:id="@+id/txtkelas"
-            android:textColor="@android:color/holo_red_dark"
-
+            android:gravity="center"
             android:clickable="true"
-            android:textStyle="bold"
+            android:focusable="true"
+            android:padding="5dp"
+            android:text="MONITORING"
+            android:textAlignment="center"
+            android:textColor="#174D35"
+            android:textSize="10sp"
+            android:textStyle="bold"/>
 
-            android:layout_marginLeft="20dp"
-            android:text="SETTING KELAS "
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+        <!-- SETTING KELAS -->
+        <TextView
+            android:visibility="gone"
+            android:id="@+id/txtkelas"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/circle_bg"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="5dp"
+            android:text="SETTING KELAS"
+            android:textAlignment="center"
+            android:textColor="#174D35"
+            android:textSize="10sp"
+            android:textStyle="bold"/>
 
     </LinearLayout>
 
-
-
-
-
-
-</RelativeLayout>
+</LinearLayout>

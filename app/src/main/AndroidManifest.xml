@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.insoft.attsaqofiy">
+    package="com.insoft.sarah">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -25,29 +25,31 @@
         android:theme="@style/AppThemeLogin"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name=".IzinEditActivity"></activity>
-        <activity android:name=".IzinDetailActivity" />
-        <activity android:name=".IzinActivityTambah" />
-        <activity android:name=".IzinActivity" />
-        <activity android:name=".NoteacherActivity" />
-        <activity android:name=".ImpalActivity" />
-        <activity android:name=".ListActivity" />
-        <activity android:name=".MonitorActivity" />
-        <activity android:name=".SuksesOutActivity" />
-        <activity android:name=".CekoutActivity" />
-        <activity android:name=".SuksesActivity" />
-        <activity android:name=".KeluarActivity" />
-        <activity android:name=".MasukActivity" />
-        <activity android:name=".CekinActivity" />
-        <activity android:name=".LoginActivity" />
-        <activity android:name=".MainActivity" />
+        <activity android:name="com.insoft.sarah.IzinEditActivity"></activity>
+        <activity android:name="com.insoft.sarah.IzinDetailActivity" />
+        <activity android:name="com.insoft.sarah.IzinActivityTambah" />
+        <activity android:name="com.insoft.sarah.IzinActivity" />
+        <activity android:name="com.insoft.sarah.NoteacherActivity" />
+        <activity android:name="com.insoft.sarah.ImpalActivity" />
+        <activity android:name="com.insoft.sarah.PelajaranHariIniActivity" />
+        <activity android:name="com.insoft.sarah.JadwalAbsensiActivity" />
+        <activity android:name="com.insoft.sarah.ListActivity" />
+        <activity android:name="com.insoft.sarah.MonitorActivity" />
+        <activity android:name="com.insoft.sarah.SuksesOutActivity" />
+        <activity android:name="com.insoft.sarah.CekoutActivity" />
+        <activity android:name="com.insoft.sarah.SuksesActivity" />
+        <activity android:name="com.insoft.sarah.KeluarActivity" />
+        <activity android:name="com.insoft.sarah.MasukActivity" />
+        <activity android:name="com.insoft.sarah.CekinActivity" />
+        <activity android:name="com.insoft.sarah.LoginActivity" />
+        <activity android:name="com.insoft.sarah.MainActivity" />
 
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
 
         <activity
-            android:name=".SplashActivity"
+            android:name="com.insoft.sarah.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

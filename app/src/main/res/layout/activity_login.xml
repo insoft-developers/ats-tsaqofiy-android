@@ -1,114 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@drawable/bg_main"
-    android:padding="10dp"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".LoginActivity">
+    android:background="@drawable/bg_main"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    tools:context="com.insoft.sarah.LoginActivity">
 
-    <com.mikhaellopez.circularimageview.CircularImageView
-        android:layout_marginTop="30dp"
-        android:layout_gravity="center"
-        android:src="@drawable/logo"
-        android:layout_width="80dp"
-        android:layout_height="80dp"/>
-
-    <RelativeLayout
-        android:padding="20dp"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="24dp">
 
+        <!-- LOGO -->
+        <com.mikhaellopez.circularimageview.CircularImageView
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:layout_marginTop="12dp"
+            android:src="@drawable/logo"
+            android:contentDescription="Logo Ponpes Ats-Tsaqofiy"
+            app:civ_border="true"
+            app:civ_border_color="#FFFFFF"
+            app:civ_border_width="3dp"
+            app:civ_shadow="true"
+            app:civ_shadow_radius="5dp"
+            app:civ_shadow_color="#55000000" />
+
+        <!-- HEADER -->
         <TextView
-            android:layout_marginBottom="30dp"
-            android:layout_above="@id/cv_login"
-            android:id="@+id/title"
-            android:textAlignment="center"
-            android:textSize="22dp"
-            android:textStyle="bold"
-            android:textColor="#fff"
-            android:text="Teacher Attending System"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/cv_login"
-            android:padding="6dp"
-            app:cardElevation="4dp"
-            app:cardCornerRadius="10dp"
-            android:layout_centerInParent="true"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
-                android:padding="20dp"
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:textAlignment="center"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    android:text="LOGIN SYSTEM"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-                    <EditText
-                        android:layout_marginTop="10dp"
-                        android:paddingVertical="15dp"
-                        android:paddingHorizontal="10dp"
-                        android:background="@drawable/circle_bg"
-                        android:id="@+id/et_username"
-                        android:inputType="text"
-                        android:hint="Username"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"/>
-
-                    <EditText
-                        android:layout_marginTop="10dp"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="15dp"
-                        android:background="@drawable/circle_bg"
-                        android:id="@+id/et_password"
-                        android:inputType="textPassword"
-                        android:hint="Password"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"/>
-
-                <Button
-                    android:textColor="#fff"
-                    android:layout_marginRight="40dp"
-                    android:layout_marginLeft="40dp"
-                    android:layout_marginBottom="20dp"
-                    android:layout_marginTop="30dp"
-                    android:background="@drawable/circle_blue"
-                    android:text="LOGIN"
-                    android:id="@+id/btn_login"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
-        <ProgressBar
-            android:visibility="gone"
-            android:id="@+id/loading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="100dp" />
+            android:layout_marginTop="18dp"
+            android:text="ABISATYA SARAH SCHOOL"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"
+            android:fontFamily="sans" />
 
         <TextView
-            android:textStyle="bold"
-            android:textAlignment="center"
-            android:textColor="#fff"
-            android:layout_alignParentBottom="true"
-            android:text="Ponpes Ats-Tsaqofiy @2021"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-    </RelativeLayout>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Teacher Attendance System"
+            android:textAlignment="center"
+            android:textColor="#E8FFFFFF"
+            android:textSize="14sp"
+            android:fontFamily="sans" />
 
-</LinearLayout>
+        <!-- LOGIN CARD -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cv_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="10dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardUseCompatPadding="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- LOGIN TITLE -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Selamat Datang"
+                    android:textAlignment="center"
+                    android:textColor="#174D35"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="24dp"
+                    android:text="Silakan login untuk melanjutkan"
+                    android:textAlignment="center"
+                    android:textColor="#888888"
+                    android:textSize="13sp" />
+
+                <!-- USERNAME -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Username"
+                    android:textColor="#444444"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="18dp"
+                    android:background="@drawable/circle_bg"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:hint="Masukkan username"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#222222"
+                    android:textColorHint="#999999"
+                    android:imeOptions="actionNext" />
+
+                <!-- PASSWORD -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Password"
+                    android:textColor="#444444"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/et_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="24dp"
+                    android:background="@drawable/circle_bg"
+                    android:paddingStart="15dp"
+                    android:paddingEnd="15dp"
+                    android:hint="Masukkan password"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#222222"
+                    android:textColorHint="#999999"
+                    android:imeOptions="actionDone" />
+
+                <!-- LOADING -->
+                <ProgressBar
+                    android:id="@+id/loading"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone"
+                    android:indeterminate="true" />
+
+                <!-- LOGIN BUTTON -->
+                <Button
+                    android:id="@+id/btn_login"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/circle_blue"
+                    android:backgroundTint="@null"
+                    android:text="LOGIN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:elevation="2dp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- FOOTER -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Abisatya Sarah School"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Teacher Attendance System  •  © 2026"
+            android:textColor="#CCFFFFFF"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+
+</ScrollView>

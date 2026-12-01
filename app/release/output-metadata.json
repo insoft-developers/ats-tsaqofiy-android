@@ -1,19 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "artifactType": {
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.insoft.attsaqofiy",
-  "variantName": "release",
+  "applicationId": "com.insoft.sarah",
+  "variantName": "processReleaseResources",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
-      "properties": [],
       "versionCode": 3,
       "versionName": "2.1",
-      "enabled": true,
       "outputFile": "app-release.apk"
     }
   ]

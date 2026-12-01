@@ -5,166 +5,190 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:scrollbars="vertical"
-    android:layout_margin="10dp"
+    android:layout_margin="0dp"
     android:background="@drawable/bg_main"
-    tools:context=".MainActivity">
-
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:scrollbars="vertical"
+    tools:context="com.insoft.sarah.MainActivity">
 
     <TextView
-        android:textStyle="bold"
-        android:layout_marginTop="10dp"
         android:id="@+id/title"
-        android:gravity="center"
-        android:textSize="20sp"
-        android:textColor="#fff"
-        android:text="TEACHER MONITORING ATTENDANCE"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="TEACHER MONITORING ATTENDANCE"
+        android:textColor="#FFFFFF"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.04" />
 
     <com.mikhaellopez.circularimageview.CircularImageView
         android:id="@+id/foto"
-        android:scaleType="centerInside"
-        android:layout_marginTop="10dp"
-        android:layout_centerHorizontal="true"
+        android:layout_width="86dp"
+        android:layout_height="86dp"
         android:layout_below="@id/title"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="18dp"
+        android:scaleType="centerInside"
         android:src="@drawable/logo"
-        android:layout_width="80dp"
-        android:layout_height="80dp" />
+        app:civ_border="true"
+        android:visibility="gone"
+        app:civ_border_color="#D5AC38"
+        app:civ_border_width="3dp" />
 
     <LinearLayout
-        android:layout_centerInParent="true"
         android:id="@+id/list"
-        android:padding="20dp"
-        android:layout_marginBottom="10dp"
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:padding="4dp">
 
+        <!-- TOTAL SEMUA GURU -->
         <LinearLayout
             android:id="@+id/layoutsemua"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
-            android:background="@drawable/bg_all"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_all"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="TOTAL SEMUA GURU :"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="TOTAL SEMUA GURU"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
 
             <TextView
                 android:id="@+id/txtsemuaguru"
-                android:textSize="30sp"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="10"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- GURU TERLAMBAT -->
         <LinearLayout
-            android:layout_marginTop="15dp"
             android:id="@+id/layoutterlambat"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
-            android:background="@drawable/bg_warning"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_warning"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="TOTAL GURU TERLAMBAT :"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="TOTAL GURU TERLAMBAT"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
 
             <TextView
                 android:id="@+id/txtterlambat"
-                android:textSize="30sp"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="10"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- GURU CEPAT PULANG -->
         <LinearLayout
-            android:layout_marginTop="15dp"
             android:id="@+id/layoutcepatpulang"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
-            android:background="@drawable/bg_info"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_info"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="TOTAL GURU CEPAT PULANG :"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="TOTAL GURU CEPAT PULANG"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
 
             <TextView
                 android:id="@+id/txtcepatpulang"
-                android:textSize="30sp"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="10"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- GURU TIDAK MASUK -->
         <LinearLayout
-            android:layout_marginTop="15dp"
             android:id="@+id/layouttidakmasuk"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="10dp"
-            android:background="@drawable/bg_logout"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_logout"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="18dp">
 
             <TextView
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="TOTAL GURU TIDAK MASUK :"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:text="TOTAL GURU TIDAK MASUK"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
 
             <TextView
                 android:id="@+id/txttidakmasuk"
-                android:textSize="30sp"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:text="10"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="-"
+                android:textAlignment="center"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
     </LinearLayout>
 
     <ProgressBar
-        android:visibility="gone"
         android:id="@+id/loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:visibility="gone" />
 
 </RelativeLayout>

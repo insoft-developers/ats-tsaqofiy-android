@@ -1,60 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/circle_bg"
-    android:layout_margin="20dp"
-    tools:context=".SuksesActivity">
+    android:background="#F2F7F3"
+    android:padding="24dp"
+    tools:context="com.insoft.sarah.SuksesActivity">
 
-    <com.mikhaellopez.circularimageview.CircularImageView
-        android:layout_marginTop="40dp"
-        android:layout_centerHorizontal="true"
-        android:id="@+id/utama"
-        android:src="@drawable/logo"
-        android:layout_width="100dp"
-        android:layout_height="100dp" />
-
-    <TextView
-        android:textColor="@android:color/holo_red_dark"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:text="SUKSES CEK-IN "
-        android:layout_marginBottom="10dp"
-        android:id="@+id/judul"
-        android:layout_below="@id/utama"
+    <!-- PANEL UTAMA -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/circle_bg"
+        android:padding="24dp">
 
-    <ImageView
-        android:layout_below="@id/judul"
-        android:id="@+id/logo"
-        android:src="@drawable/ic_check"
-        android:layout_centerInParent="true"
-        android:layout_width="200dp"
-        android:layout_height="200dp" />
+        <!-- LOGO -->
+        <com.mikhaellopez.circularimageview.CircularImageView
+            android:id="@+id/utama"
+            android:layout_width="86dp"
+            android:layout_height="86dp"
+            android:src="@drawable/logo"
+            android:layout_marginBottom="28dp"
+            app:civ_border="true"
+            app:civ_border_color="#DDEFE5"
+            app:civ_border_width="3dp"/>
 
-    <TextView
-        android:textColor="@android:color/holo_orange_dark"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textAlignment="center"
-        android:text="SUKSES CEK-IN "
-        android:layout_marginTop="40dp"
-        android:id="@+id/keterangancekin"
-        android:layout_below="@id/logo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <!-- JUDUL -->
+        <TextView
+            android:id="@+id/judul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ABSENSI BERHASIL!"
+            android:textColor="#174D35"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:letterSpacing="0.02"
+            android:layout_marginBottom="12dp"/>
 
-    <Button
-        android:id="@+id/btnok"
-        android:textColor="@color/white"
-        android:background="@drawable/bg_item"
-        android:layout_alignParentBottom="true"
-        android:text="OK"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        <!-- IKON SUKSES -->
+        <FrameLayout
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="22dp"
+            android:background="#DDEFE5"
+            android:padding="20dp">
+
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:scaleType="fitCenter"
+                android:contentDescription="Absensi berhasil"/>
+
+        </FrameLayout>
+
+        <!-- KETERANGAN -->
+        <TextView
+            android:id="@+id/keterangancekin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selamat! Absensi masuk Anda berhasil dicatat."
+            android:textColor="#52675B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:lineSpacingExtra="5dp"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Terima kasih. Selamat menjalankan aktivitas Anda."
+            android:textColor="#829188"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"/>
+
+        <View
+            android:layout_width="48dp"
+            android:layout_height="3dp"
+            android:background="#D9B84A"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- TOMBOL OK -->
+        <Button
+            android:id="@+id/btnok"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="OK, MENGERTI"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04"
+            android:backgroundTint="#174D35"
+            android:elevation="3dp"/>
+
+    </LinearLayout>
 
 </RelativeLayout>
