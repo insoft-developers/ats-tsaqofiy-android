@@ -25,12 +25,15 @@
         android:theme="@style/AppThemeLogin"
         android:usesCleartextTraffic="true"
         tools:ignore="UnusedAttribute">
-        <activity android:name="com.insoft.sarah.IzinEditActivity"></activity>
+        <activity android:name="com.insoft.sarah.IzinEditActivity"/>
         <activity android:name="com.insoft.sarah.IzinDetailActivity" />
         <activity android:name="com.insoft.sarah.IzinActivityTambah" />
         <activity android:name="com.insoft.sarah.IzinActivity" />
         <activity android:name="com.insoft.sarah.NoteacherActivity" />
         <activity android:name="com.insoft.sarah.ImpalActivity" />
+        <activity android:name="com.insoft.sarah.RiwayatAbsensiActivity" />
+        <activity android:name="com.insoft.sarah.UbahPasswordActivity" />
+        <activity android:name="com.insoft.sarah.RiwayatImpalActivity" />
         <activity android:name="com.insoft.sarah.PelajaranHariIniActivity" />
         <activity android:name="com.insoft.sarah.JadwalAbsensiActivity" />
         <activity android:name="com.insoft.sarah.ListActivity" />
@@ -39,9 +42,12 @@
         <activity android:name="com.insoft.sarah.CekoutActivity" />
         <activity android:name="com.insoft.sarah.SuksesActivity" />
         <activity android:name="com.insoft.sarah.KeluarActivity" />
+        <activity android:name="com.insoft.sarah.RiwayatActivity" />
         <activity android:name="com.insoft.sarah.MasukActivity" />
+        <activity android:name="com.insoft.sarah.ProfilActivity" />
         <activity android:name="com.insoft.sarah.CekinActivity" />
         <activity android:name="com.insoft.sarah.LoginActivity" />
+        <activity android:name="com.insoft.sarah.PengaturanActivity" />
         <activity android:name="com.insoft.sarah.MainActivity" />
 
         <uses-library

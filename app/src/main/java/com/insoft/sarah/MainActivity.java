@@ -37,7 +37,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView txtnamaguru, txtlogout, txtmonitor;
     String idsession, kodesession, gurusession, usrsession, monitorsession;
     private RegisterAPI registerAPI;
-    private Button btnmasuk, btnkeluar, btnimpal, btnizin;
+    private Button btnmasuk, btnkeluar, btnimpal, btnizin, btnriwayat, btnpengaturan;
     private ImageView foto;
 
 
@@ -61,6 +61,8 @@ public class MainActivity extends AppCompatActivity {
         txtmonitor = findViewById(R.id.txtmonitor);
         btnimpal = findViewById(R.id.btnimpal);
         btnizin = findViewById(R.id.btnizin);
+        btnriwayat = findViewById(R.id.btnriwayat);
+        btnpengaturan = findViewById(R.id.btnpengaturan);
         foto = findViewById(R.id.foto);
 
         MediaPlayer mp = MediaPlayer.create(this, R.raw.alarmd);
@@ -117,6 +119,22 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, IzinActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btnriwayat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, RiwayatActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btnpengaturan.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, PengaturanActivity.class);
                 startActivity(intent);
             }
         });

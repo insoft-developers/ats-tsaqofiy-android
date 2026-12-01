@@ -29,6 +29,14 @@ import com.insoft.sarah.json.KeluarResponseJson;
 import com.insoft.sarah.json.LoginRequestJson;
 import com.insoft.sarah.json.LoginResponseJson;
 import com.insoft.sarah.json.MonitoringResponseJson;
+import com.insoft.sarah.json.ProfilRequestJson;
+import com.insoft.sarah.json.ProfilResponseJson;
+import com.insoft.sarah.json.RiwayatAbsensiRequestJson;
+import com.insoft.sarah.json.RiwayatAbsensiResponseJson;
+import com.insoft.sarah.json.RiwayatImpalRequestJson;
+import com.insoft.sarah.json.RiwayatImpalResponseJson;
+import com.insoft.sarah.json.UbahPasswordRequestJson;
+import com.insoft.sarah.json.UbahPasswordResponseJson;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -102,4 +110,27 @@ public interface RegisterAPI {
     Call<ImpalSayaResponseJson> impal_saya(
             @Body ImpalSayaRequestJson param
     );
+
+
+    @POST("riwayat_absensi")
+    Call<RiwayatAbsensiResponseJson> riwayat_absensi(
+            @Body RiwayatAbsensiRequestJson param
+    );
+
+    @POST("riwayat_impal")
+    Call<RiwayatImpalResponseJson> riwayat_impal(
+            @Body RiwayatImpalRequestJson param
+    );
+
+    @POST("ubah_password")
+    Call<UbahPasswordResponseJson> ubah_password(
+            @Body UbahPasswordRequestJson param
+    );
+
+    @POST("profil")
+    Call<ProfilResponseJson> profil(
+            @Body ProfilRequestJson param
+    );
+
+
 }
